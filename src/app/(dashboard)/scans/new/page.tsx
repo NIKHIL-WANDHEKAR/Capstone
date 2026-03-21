@@ -1,9 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Check, X, Zap } from "lucide-react";
+import { Check, X, Zap, GitBranch } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import type { Repository } from "@/db/schema";
 
 const STEPS = ["Basic Setup", "Analysis", "ML Model", "Schedule", "Review"];
 
@@ -32,7 +33,9 @@ export default function NewScanPage() {
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [repos, setRepos] = useState<Repository[]>([]);
   const [form, setForm] = useState({
+    repoId: "",
     name: "",
     branch: "main",
     description: "",
@@ -40,6 +43,14 @@ export default function NewScanPage() {
     model: "general",
     schedule: "once",
   });
+
+  // Load repositories on component mount
+  useEffect(() => {
+    fetch("/api/repos")
+      .then((res) => res.json())
+      .then((data) => setRepos(data))
+      .catch((err) => console.error("Failed to load repositories:", err));
+  }, []);
 
   function toggleAnalysis(id: string) {
     setForm((f) => ({
@@ -52,6 +63,7 @@ export default function NewScanPage() {
 
   async function launch() {
     if (!form.name.trim()) { toast.error("Scan name is required"); setStep(0); return; }
+    if (!form.repoId.trim()) { toast.error("Repository selection is required"); setStep(0); return; }
     setLoading(true);
     try {
       const res = await fetch("/api/scans", {
@@ -100,6 +112,17 @@ export default function NewScanPage() {
         {step === 0 && (
           <div className="space-y-4">
             <h3 className="section-title">Basic Settings</h3>
+            <div>
+              <label className="form-label">Repository *</label>
+              <select className="input-base w-full" value={form.repoId} onChange={(e) => setForm({ ...form, repoId: e.target.value })}>
+                <option value="">Select a repository</option>
+                {repos.map((repo) => (
+                  <option key={repo.id} value={repo.id}>
+                    {repo.fullName} {repo.isPrivate && "(Private)"} {repo.stars && `⭐ ${repo.stars}`}
+                  </option>
+                ))}
+              </select>
+            </div>
             <div>
               <label className="form-label">Scan Name *</label>
               <input className="input-base w-full" placeholder="Production Security Audit"

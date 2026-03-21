@@ -115,8 +115,12 @@ export const repositories = sqliteTable("repositories", {
     enum: ["github", "gitlab", "bitbucket", "azure", "manual"],
   }).default("github"),
   url: text("url"),
+  cloneUrl: text("clone_url"),
   branch: text("branch").default("main"),
   language: text("language"),
+  description: text("description"),
+  isPrivate: integer("is_private", { mode: "boolean" }).default(false),
+  stars: integer("stars").default(0),
   status: text("status", {
     enum: ["synced", "syncing", "failed", "pending"],
   }).default("pending"),

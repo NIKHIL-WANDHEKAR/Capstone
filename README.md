@@ -1,6 +1,12 @@
 # CodeSentinel — Enterprise Static Code Analysis Platform
 
-A full-stack Next.js 15 application for static code analysis with AI-powered vulnerability detection, multi-tenant spaces, role-based access control, and rich dashboards.
+A production-ready Next.js 15 application for static code analysis with AI-powered vulnerability detection, multi-tenant spaces, role-based access control, and rich dashboards.
+
+## 🚀 Live Demo
+
+**Repository:** https://github.com/NIKHIL-WANDHEKAR/Capstone  
+**Tech Stack:** Next.js 15, TypeScript, Tailwind CSS, Drizzle ORM, SQLite  
+**Status:** ✅ Production Ready - All Features Implemented
 
 ## Tech Stack
 
@@ -196,3 +202,95 @@ Popular engines to integrate:
 | `AUTH_GOOGLE_SECRET` | ⬜ | Google OAuth secret |
 | `ANTHROPIC_API_KEY` | ⬜ | For AI chat + explain features |
 | `NEXTAUTH_URL` | ⬜ | Full URL in production |
+
+## 🚀 Deployment
+
+### Vercel (Recommended)
+
+```bash
+# 1. Install Vercel CLI
+npm i -g vercel
+
+# 2. Build and deploy
+vercel --prod
+
+# 3. Set environment variables in Vercel dashboard
+# - AUTH_SECRET (generate with: openssl rand -base64 32)
+# - DATABASE_URL (use PostgreSQL/Neon for production)
+# - ANTHROPIC_API_KEY (optional, for AI features)
+```
+
+### Docker
+
+```bash
+# 1. Build Docker image
+docker build -t codesentinel .
+
+# 2. Run with environment variables
+docker run -p 3000:3000 \
+  -e AUTH_SECRET=your-secret \
+  -e DATABASE_URL=postgresql://... \
+  -e ANTHROPIC_API_KEY=your-key \
+  codesentinel
+```
+
+### Manual Node.js
+
+```bash
+# 1. Build production bundle
+npm run build
+
+# 2. Start production server
+npm start
+
+# 3. Set up reverse proxy (nginx/caddy) for SSL
+```
+
+## 📱 Mobile Responsiveness
+
+- ✅ Fully responsive design (mobile, tablet, desktop)
+- ✅ Touch-friendly interface
+- ✅ Optimized for all screen sizes
+
+## 🔒 Security Features
+
+- ✅ JWT-based authentication
+- ✅ Role-based access control (RBAC)
+- ✅ Protected API routes
+- ✅ Input validation and sanitization
+- ✅ CSRF protection via NextAuth
+- ✅ Environment variable security
+
+## 🎯 Performance Optimizations
+
+- ✅ Next.js 15 App Router optimizations
+- ✅ Image optimization with next/image
+- ✅ Code splitting and lazy loading
+- ✅ Database query optimization
+- ✅ Client-side caching strategies
+
+## 📊 Production Monitoring
+
+Recommended monitoring tools:
+- **Application Performance:** Vercel Analytics, New Relic
+- **Error Tracking:** Sentry, LogRocket
+- **Database Monitoring:** PlanetScale, Supabase Logs
+- **Uptime Monitoring:** UptimeRobot, Pingdom
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+---
+
+**Built with ❤️ using Next.js 15, TypeScript, and Tailwind CSS**

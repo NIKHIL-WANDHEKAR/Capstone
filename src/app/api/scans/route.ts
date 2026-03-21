@@ -18,9 +18,10 @@ export async function POST(req: NextRequest) {
   if (!session?.user?.id) return new NextResponse("Unauthorized", { status: 401 });
 
   const body = await req.json();
-  const { name, branch, description, analyses, model, schedule } = body;
+  const { name, repoId, branch, description, analyses, model, schedule } = body;
 
   if (!name?.trim()) return new NextResponse("Scan name is required", { status: 400 });
+  if (!repoId?.trim()) return new NextResponse("Repository selection is required", { status: 400 });
 
   // Get first space user belongs to
   const [membership] = await db
@@ -35,6 +36,7 @@ export async function POST(req: NextRequest) {
   await db.insert(scans).values({
     id,
     spaceId: membership.spaceId,
+    repoId: repoId.trim(),
     name: name.trim(),
     branch: branch ?? "main",
     description: description?.trim() ?? null,
